@@ -134,3 +134,17 @@ Follows up v0.1.8's Bad entry (Node 20 deprecation warning), which stays as writ
 
 ### Ugly
 - The actions are still pinned to major versions, not exact commits.
+
+## v0.1.10, 2026-12-04: Node update recorded
+
+Follows up v0.1.9's Bad entry (not yet run in GitHub), which stays as written.
+
+### Good
+- The updated workflow ran: Actions run `47433240073` passed check-and-build, deploy and verify-live, and the live page is unchanged (`6d9b4e5e…fbb1`).
+- Ledger row 5 records commits `a8ad5a7` (row 4's own commit) and `df81f44` (the Node update), approved by James Gilbert. It's the first row written by ledger 0.2.0, which checks the v1.0 record fields. The ledger verifies against its checkpoint.
+
+### Bad
+- This commit comes after row 5 and is covered by the next session record.
+
+### Ugly
+- Nothing new.
