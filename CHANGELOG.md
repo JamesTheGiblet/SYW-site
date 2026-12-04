@@ -108,3 +108,15 @@ Follows up v0.1.4's Ugly entry and v0.1.1's Ugly entry, which stay as written.
 
 ### Ugly
 - The live check finds a bad page after it's live, but can't stop it going live.
+
+## v0.1.8, 2026-12-04: automation session recorded
+
+### Good
+- Ledger row 4 covers commits `9ab10c1` (row 3's own commit) and `16872e7` (the two automated checks). The gate passed 11/11, and Actions run `47421079899` passed check-and-build, deploy and verify-live. The live page matched the checked build (`6d9b4e5e…fbb1`). The row notes that James Gilbert approved the workflow change, which was outside the AI's mandate. Approved by James Gilbert. The ledger verifies against its checkpoint.
+
+### Bad
+- This commit comes after row 4 and is covered by the next session record.
+- GitHub warns that the actions used target Node 20, which is deprecated.
+
+### Ugly
+- Nothing new.
