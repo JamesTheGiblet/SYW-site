@@ -1,0 +1,9 @@
+{
+  "syw_repo": "https://github.com/JamesTheGiblet/SYW",
+  "commit": "f8047a1af80db67dd88588deaf4c7b08b76973dc",
+  "source": {
+    "path": "SHOW_YOUR_WORKING.md",
+    "local": "source/SHOW_YOUR_WORKING.md",
+    "sha256": "12d03f128f5d972663bf6fea0e05e3a6371d9c5c7c388a9b8e7e1c1420b0e864"
+  }
+}

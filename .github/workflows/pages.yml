@@ -1,0 +1,58 @@
+# Re-runs the gate on every push and publishes only if every check passes.
+# Publishing happens because a person pushed; the AI never pushes (see CLAUDE.md).
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the pinned SYW commit
+        id: pin
+        run: echo "commit=$(python3 -c "import json;print(json.load(open('site.json'))['commit'])")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: JamesTheGiblet/SYW
+          ref: ${{ steps.pin.outputs.commit }}
+          path: syw-pinned
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: pip install -r requirements.txt
+
+      - name: Gate (must pass 100%)
+        run: python check.py --syw-repo syw-pinned
+
+      - run: python build.py --out _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: check-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
