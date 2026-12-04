@@ -21,7 +21,7 @@ One record per session (SYW section 8, *AI used to build*).
 
 | Session | Purpose | Provider / model | Instructions | Class | Commits | Approved by | Record |
 |---|---|---|---|---|---|---|---|
-| 2026-12-04 | First version of the site | anthropic / claude-opus-5-5 (Claude Code) | `CLAUDE.md` (hash in the record) | C1 | see the record | James Gilbert | [ledger](../ledger/README.md), once confirmed |
+| 2026-12-04 | First version of the site | anthropic / claude-opus-5-5 (Claude Code) | `CLAUDE.md` (hash in the record) | C1 | `ff0d95b`, `f72e459` | James Gilbert | [ledger](../ledger/README.md) row 1 |
 
 - **Checks that must pass before merge:** `python check.py --syw-repo ../SYW`, and again in the publish workflow.
 - **What stops the AI merging or pushing its own work:** `CLAUDE.md` forbids it, and a local hook blocks pushes. Only a push by James Gilbert publishes.
@@ -50,8 +50,7 @@ See [testing.md](testing.md).
 
 ## Conformance
 
-This project does not yet conform to SYW 1.1.0, because:
-- no session is recorded in the ledger yet (pending James Gilbert's confirmation)
+This project conforms to SYW 1.1.0, with the limits below. Each build session is gated, recorded in the ledger and approved by James Gilbert; the AI cannot push or publish.
 
 Conformance is self-declared. It is not certification.
 
@@ -59,4 +58,5 @@ Conformance is self-declared. It is not certification.
 
 - One person holds every role, so separation is `none`.
 - The ledger uses a demo key, not a verified identity.
-- See also [testing.md](testing.md#known-limits).
+- The check that what's live matches what was checked is manual (see [testing.md](testing.md#known-limits)).
+- Commits made after the last ledger row aren't covered until the next session record.

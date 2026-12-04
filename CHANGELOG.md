@@ -30,3 +30,17 @@ Follows up v0.1.0's Bad entry ("Not published yet"), which stays as written.
 
 ### Ugly
 - Checking that what's live matches what was checked is manual for now. It's on the roadmap to automate.
+
+## v0.1.2, 2026-12-04: first session recorded
+
+Follows up v0.1.0's Ugly entry (record not yet in the ledger), which stays as written.
+
+### Good
+- Ledger row 1 records this session: commits `ff0d95b` and `f72e459`, `CLAUDE.md` as the mandate, the gate results, the output hash of the live page and the Jekyll incident. Approved by James Gilbert. The ledger verifies against its checkpoint.
+- `docs/SYW.md` now declares conformance to SYW 1.1.0, with its limits.
+
+### Bad
+- This commit, which records the session, comes after the row and isn't listed in it. The next session record will cover it.
+
+### Ugly
+- Signed with a demo key, and separation is `none`.

@@ -4,9 +4,14 @@ Append-only, hash-chained, Ed25519-signed build-session records for this site, w
 
 | Row | use_id | Decision |
 |---|---|---|
+| 1 | syw-use-2026-12-04-0001 (build session: first version and publish) | approved |
 
-No rows yet. The first session record is awaiting James Gilbert's confirmation.
+**Verify it yourself:**
+
+```text
+python ../SYW/tools/syw_verify/verify.py --ledger ledger/syw-site-ledger.jsonl --trusted-key-hex $(cat ledger/ledger-public-key.txt) --checkpoint $(cat ledger/CHECKPOINT)
+```
 
 - **Trusted key:** `ledger-public-key.txt`, a demo key generated on 2026-12-04. The private key stays in `.keys/` and is never committed. It is **not** a verified human identity.
-- **Checkpoint:** `CHECKPOINT` will hold the seq and hash of the last row once rows exist.
+- **Checkpoint:** `CHECKPOINT` holds the seq and hash of the last row. Keep your own copy somewhere else.
 - Never edit rows. A correction is a new row.
