@@ -69,6 +69,15 @@ class Faults(unittest.TestCase):
         self.assertIn(f"/tree/{self.pin['commit']}/templates", build.repo_url(self.pin, "templates/"))
         self.assertIn(f"/blob/{self.pin['commit']}/LICENSE", build.repo_url(self.pin, "LICENSE"))
 
+    def test_second_publishing_workflow_is_detected(self):
+        wf = self.tmp / "workflows"
+        wf.mkdir()
+        (wf / "pages.yml").write_text("permissions:\n  pages: write\n")
+        self.assertEqual(check.deploying_workflows(wf), [])
+        (wf / "jekyll-gh-pages.yml").write_text("steps:\n  - uses: actions/deploy-pages@v4\n")
+        (wf / "lint.yml").write_text("steps:\n  - run: echo ok\n")
+        self.assertEqual(check.deploying_workflows(wf), ["jekyll-gh-pages.yml"])
+
     def test_no_version_row_is_refused(self):
         with self.assertRaises(build.BuildError):
             build.spec_version("# no header table")

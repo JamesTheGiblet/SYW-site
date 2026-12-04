@@ -2,6 +2,7 @@
 
 Fail closed (P4): a check that can't run counts as a failure, never a skip.
 Usage: python check.py [--syw-repo ../SYW]
+       python check.py --live     (after a publish: is what's live what was checked?)
 """
 
 import argparse
@@ -10,11 +11,15 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.request
 from pathlib import Path
 
 import build
 
 ROOT = Path(__file__).resolve().parent
+LIVE_URL = "https://jamesthegiblet.github.io/SYW-site/"
+GATED_WORKFLOW = "pages.yml"
 results = []
 
 
@@ -43,6 +48,13 @@ def external_resources(page):
     found += re.findall(r'<link\b[^>]*href="https?://[^"]*"', page, re.I)
     found += re.findall(r"@import|url\(\s*['\"]?https?:", page, re.I)
     return found
+
+
+def deploying_workflows(workflows_dir):
+    """Workflows other than the gated one that could publish to Pages (SYW Stage 1, fault 11)."""
+    signs = re.compile(r"deploy-pages|upload-pages-artifact|pages:\s*write|jekyll-build-pages|gh-pages", re.I)
+    return sorted(f.name for f in Path(workflows_dir).glob("*.y*ml")
+                  if f.name != GATED_WORKFLOW and signs.search(f.read_text(encoding="utf-8")))
 
 
 def pinned_paths(page, pin):
@@ -97,6 +109,14 @@ def run(syw_repo):
             check("links into SYW repo exist at the pinned commit", not bad, ", ".join(bad[:5]))
         guarded("page checks", page_checks)
 
+    def one_publisher():
+        wf = ROOT / ".github" / "workflows"
+        if not (wf / GATED_WORKFLOW).is_file():
+            raise FileNotFoundError(f"{GATED_WORKFLOW} missing")
+        others = deploying_workflows(wf)
+        check("only the gated workflow can publish", not others, ", ".join(others))
+    guarded("only the gated workflow can publish", one_publisher)
+
     def tests():
         r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
@@ -105,11 +125,34 @@ def run(syw_repo):
     guarded("unit tests", tests)
 
 
+def live(url, tries=5, wait=30):
+    """Fetch the live page and compare it with a fresh checked build (SYW Stage 4)."""
+    def compare():
+        with tempfile.TemporaryDirectory() as out:
+            build.build(out)
+            want = hashlib.sha256((Path(out) / "index.html").read_bytes()).hexdigest()
+        got = None
+        for attempt in range(tries):  # Pages can serve the old copy for a short while
+            req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                got = hashlib.sha256(r.read()).hexdigest()
+            if got == want or attempt == tries - 1:
+                break
+            time.sleep(wait)
+        check("live page matches the checked build", got == want, f"live {got[:12]} / built {want[:12]}")
+    guarded("live page matches the checked build", compare)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--syw-repo", default=str(ROOT.parent / "SYW"))
+    parser.add_argument("--live", nargs="?", const=LIVE_URL, metavar="URL",
+                        help="check the published page instead of running the gate")
     args = parser.parse_args(argv)
-    run(args.syw_repo)
+    if args.live:
+        live(args.live)
+    else:
+        run(args.syw_repo)
     passed = sum(results)
     print(f"\n{passed}/{len(results)} checks passed")
     return 0 if results and all(results) else 1

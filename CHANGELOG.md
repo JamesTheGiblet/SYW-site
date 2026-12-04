@@ -90,3 +90,21 @@ Follows up v0.1.0's Ugly entry (record not yet in the ledger), which stays as wr
 
 ### Ugly
 - Nothing new.
+
+## v0.1.7, 2026-12-04: both manual checks now in check.py
+
+Follows up v0.1.4's Ugly entry and v0.1.1's Ugly entry, which stay as written.
+
+### Good
+- The gate has an 11th check: it fails if any workflow other than `pages.yml` can publish to Pages. Fault-tested by adding a Jekyll workflow; the gate failed 10/11.
+- `check.py --live` builds the page, fetches the live one and compares their sha256. It passed against the live site (`6d9b4e5e�fbb1`). Fault-tested with the wrong page and a missing page, and both failed rather than skipping.
+- New unit test: `test_second_publishing_workflow_is_detected`.
+
+- The publish workflow has a new `verify-live` job that runs `check.py --live` after each deploy, so a mismatch fails the run. James Gilbert approved this change to the workflow, which is outside the AI's standing mandate.
+
+### Bad
+- The `verify-live` job hasn't run in GitHub yet; it will on the next push.
+- The workflow check matches known Pages actions and permissions, not every possible way to deploy.
+
+### Ugly
+- The live check finds a bad page after it's live, but can't stop it going live.

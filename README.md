@@ -25,7 +25,7 @@ First version, live at **https://jamesthegiblet.github.io/SYW-site/**. It is the
 ```text
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt     (Windows; use .venv/bin/python elsewhere)
-.venv/Scripts/python check.py --syw-repo ../SYW             (must end "10/10 checks passed")
+.venv/Scripts/python check.py --syw-repo ../SYW             (must end "11/11 checks passed")
 .venv/Scripts/python build.py --out _site                   (open _site/index.html)
 ```
 
