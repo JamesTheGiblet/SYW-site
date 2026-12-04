@@ -55,3 +55,15 @@ Follows up v0.1.0's Ugly entry (record not yet in the ledger), which stays as wr
 
 ### Ugly
 - Nothing new.
+
+## v0.1.4, 2026-12-04: second publishing workflow removed
+
+### Good
+- Removed `.github/workflows/jekyll-gh-pages.yml`. Only the gated "Check and publish" workflow can now deploy.
+- Merged GitHub's commit (`7cc16bf`) instead of rebasing, so the commits pinned in ledger rows 1 and 2 keep their hashes.
+
+### Bad
+- Second incident of the same kind. When the Pages source was switched to GitHub Actions, GitHub's Jekyll starter workflow was committed directly on GitHub. It published the unchecked repo on every push, alongside the gated workflow. The live page was correct when checked (sha256 `bad33ac6…b528`), but only because the gated workflow ran last.
+
+### Ugly
+- Both incidents came from hosting settings outside the gate's view. Nothing yet checks automatically that only one workflow can deploy. It's on the roadmap.

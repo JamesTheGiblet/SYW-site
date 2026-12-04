@@ -31,6 +31,7 @@ A skipped check is not a pass. For AI use, this is SYW stages 2 (Test) and 4 (Ve
 | Hash check in `build.py` (fail closed) | Publishing an edited or wrong spec | `test_tampered_source_refuses_to_build`, `test_wrong_pin_refuses_to_build` |
 | Missing source stops the build | Publishing an empty or partial page | `test_missing_source_refuses_to_build` |
 | Gate in the publish workflow | Publishing anything that fails a check | The workflow runs `check.py` before building |
+| Only one publishing workflow | A second workflow publishing unchecked content | Manual review of `.github/workflows/` (not yet automated) |
 | The AI can't push (hook and `CLAUDE.md`) | AI publishing its own work | Push attempt blocked on 2026-12-04 (SYW ledger row 3) |
 
 ## Fault testing
@@ -50,3 +51,4 @@ A skipped check is not a pass. For AI use, this is SYW stages 2 (Test) and 4 (Ve
 - The checks don't judge how the page looks. That's checked by a person, in a browser.
 - On first publish, GitHub Pages was still set to deploy from the branch, so GitHub's own builder published the README, unchecked, for about 10 minutes. The gate can't see the Pages setting; only a check of the live page can. After the fix, the live page matched the checked build byte-for-byte (sha256 `bad33ac6…b528`), checked 2026-12-04.
 - The GitHub Actions used are pinned to major versions, not exact commits.
+- A second publishing workflow (GitHub's Jekyll starter, added through the Pages settings on 2026-12-04) could race the gated one, and whichever finished last would win. It was removed. Nothing yet checks automatically that `pages.yml` is the only workflow able to deploy.
