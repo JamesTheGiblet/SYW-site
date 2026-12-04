@@ -17,3 +17,16 @@ Forward only: entries are added, never edited or removed. A correction is a new 
 
 ### Ugly
 - Built with AI assistance in a single session. Its record is drafted, but not yet in the ledger until James Gilbert confirms it.
+
+## v0.1.1, 2026-12-04: published
+
+Follows up v0.1.0's Bad entry ("Not published yet"), which stays as written.
+
+### Good
+- Live at https://jamesthegiblet.github.io/SYW-site/. The gate passed in GitHub Actions as well as locally. The live page matches the checked build byte-for-byte (sha256 `bad33ac6…b528`).
+
+### Bad
+- Pages was first left on "Deploy from a branch", so GitHub's Jekyll builder published the README, unchecked, for about 10 minutes. Fixed by switching the source to GitHub Actions. The gate couldn't have caught it: it checks the build, not the Pages setting.
+
+### Ugly
+- Checking that what's live matches what was checked is manual for now. It's on the roadmap to automate.

@@ -18,7 +18,7 @@ The site shows the full code of practice as one readable page. It is generated f
 
 ## Status and limits
 
-First version, not yet published. It is the first real use of SYW v1.1.0 and of the Project Assurance Framework. Built with AI assistance (Claude); every session is recorded in [ledger/](ledger/README.md).
+First version, live at **https://jamesthegiblet.github.io/SYW-site/**. It is the first real use of SYW v1.1.0 and of the Project Assurance Framework. Built with AI assistance (Claude); every session is recorded in [ledger/](ledger/README.md).
 
 ## Quick start
 

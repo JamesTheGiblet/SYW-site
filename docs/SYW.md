@@ -52,7 +52,6 @@ See [testing.md](testing.md).
 
 This project does not yet conform to SYW 1.1.0, because:
 - no session is recorded in the ledger yet (pending James Gilbert's confirmation)
-- the publish workflow hasn't run yet
 
 Conformance is self-declared. It is not certification.
 

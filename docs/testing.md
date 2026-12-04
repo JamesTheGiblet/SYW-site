@@ -22,6 +22,7 @@ A skipped check is not a pass. For AI use, this is SYW stages 2 (Test) and 4 (Ve
 | Links to other SYW documents work | Every linked path exists at the pinned commit | `check.py` | pass, 2026-12-04 |
 | The page loads nothing from elsewhere | No scripts, frames, remote images, styles or imports | `check.py` | pass, 2026-12-04 |
 | Readers can see what they're reading | Page shows the spec version, commit and source hash | `check.py` | pass, 2026-12-04 |
+| What's live is what was checked | Live page sha256 equals the local checked build | Manual fetch and compare (not yet automated) | pass, 2026-12-04 |
 
 ## Controls
 
@@ -47,5 +48,5 @@ A skipped check is not a pass. For AI use, this is SYW stages 2 (Test) and 4 (Ve
 ## Known limits
 
 - The checks don't judge how the page looks. That's checked by a person, in a browser.
-- The workflow hasn't run yet: it runs on the first push.
+- On first publish, GitHub Pages was still set to deploy from the branch, so GitHub's own builder published the README, unchecked, for about 10 minutes. The gate can't see the Pages setting; only a check of the live page can. After the fix, the live page matched the checked build byte-for-byte (sha256 `bad33ac6…b528`), checked 2026-12-04.
 - The GitHub Actions used are pinned to major versions, not exact commits.
