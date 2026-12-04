@@ -79,3 +79,14 @@ Follows up v0.1.0's Ugly entry (record not yet in the ledger), which stays as wr
 
 ### Ugly
 - Earlier ledger rows were recorded under 1.1.0 and stay as they are.
+
+## v0.1.6, 2026-12-04: re-pin session recorded
+
+### Good
+- Ledger row 3 covers commits `50b9693`, `7db2a57`, `3891bea` and `b403e6d`: row 2's own commit, the merge, the Jekyll workflow removal and the re-pin. It also notes `7cc16bf` as a commit not made by AI. The gate, the publish workflow, the live-page match (`6d9b4e5e…fbb1`) and the single-workflow review all passed. Approved by James Gilbert.
+
+### Bad
+- This commit comes after row 3 and is covered by the next session record.
+
+### Ugly
+- Nothing new.
