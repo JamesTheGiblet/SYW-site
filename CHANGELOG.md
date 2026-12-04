@@ -67,3 +67,15 @@ Follows up v0.1.0's Ugly entry (record not yet in the ledger), which stays as wr
 
 ### Ugly
 - Both incidents came from hosting settings outside the gate's view. Nothing yet checks automatically that only one workflow can deploy. It's on the roadmap.
+
+## v0.1.5, 2026-12-04: re-pinned to SYW 1.1.2
+
+### Good
+- Content re-pinned from SYW `f8047a1` (spec 1.1.0) to `bccdff3` (spec 1.1.2), with the vendored source re-taken from that commit (sha256 `fe477f07…ce4`). The page now includes Stage 4's live-output check and Stage 1's only-gated-path rule, both found by this site.
+- `docs/SYW.md` now declares conformance to 1.1.2.
+
+### Bad
+- Both new 1.1.2 requirements are met by hand on this site, not by `check.py` (see the roadmap).
+
+### Ugly
+- Earlier ledger rows were recorded under 1.1.0 and stay as they are.

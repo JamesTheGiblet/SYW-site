@@ -6,8 +6,8 @@ This project follows the Project Assurance Framework and applies the SYW code of
 
 | | |
 |---|---|
-| **SYW version** | 1.1.0 (draft) |
-| **Pinned to** | github.com/JamesTheGiblet/SYW at commit `f8047a1af80db67dd88588deaf4c7b08b76973dc` |
+| **SYW version** | 1.1.2 (draft) |
+| **Pinned to** | github.com/JamesTheGiblet/SYW at commit `bccdff3584156ddbfd30301c3cd14ee00afe3d48` |
 | **Accountable person** | James Gilbert |
 | **Last reviewed** | 2026-12-04 |
 
@@ -50,7 +50,7 @@ See [testing.md](testing.md).
 
 ## Conformance
 
-This project conforms to SYW 1.1.0, with the limits below. Each build session is gated, recorded in the ledger and approved by James Gilbert; the AI cannot push or publish.
+This project conforms to SYW 1.1.2, with the limits below. Re-pinned from 1.1.0 on 2026-12-04; work before that was done under 1.1.0. Each build session is gated, recorded in the ledger and approved by James Gilbert; the AI cannot push or publish.
 
 Conformance is self-declared. It is not certification.
 
@@ -58,5 +58,6 @@ Conformance is self-declared. It is not certification.
 
 - One person holds every role, so separation is `none`.
 - The ledger uses a demo key, not a verified identity.
+- SYW 1.1.2 requires checking that only the gated path can publish (Stage 1) and that what's live is what was checked (Stage 4). Both are done by hand for now, not by `check.py`.
 - The check that what's live matches what was checked is manual (see [testing.md](testing.md#known-limits)).
 - Commits made after the last ledger row aren't covered until the next session record.
