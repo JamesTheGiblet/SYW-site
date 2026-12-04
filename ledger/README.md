@@ -5,6 +5,7 @@ Append-only, hash-chained, Ed25519-signed build-session records for this site, w
 | Row | use_id | Decision |
 |---|---|---|
 | 1 | syw-use-2026-12-04-0001 (build session: first version and publish) | approved |
+| 2 | syw-use-2026-12-04-0002 (follow-up: row 1 and conformance, commit df319ef) | approved |
 
 **Verify it yourself:**
 

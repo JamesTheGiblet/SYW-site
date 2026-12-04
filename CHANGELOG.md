@@ -44,3 +44,14 @@ Follows up v0.1.0's Ugly entry (record not yet in the ledger), which stays as wr
 
 ### Ugly
 - Signed with a demo key, and separation is `none`.
+
+## v0.1.3, 2026-12-04: follow-up session recorded
+
+### Good
+- Ledger row 2 records commit `df319ef` (row 1 and the conformance statement), approved by James Gilbert. The ledger verifies against its checkpoint.
+
+### Bad
+- This commit comes after row 2 and is covered by the next session record.
+
+### Ugly
+- Nothing new.
