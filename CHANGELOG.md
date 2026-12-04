@@ -120,3 +120,17 @@ Follows up v0.1.4's Ugly entry and v0.1.1's Ugly entry, which stay as written.
 
 ### Ugly
 - Nothing new.
+
+## v0.1.9, 2026-12-04: actions moved off Node 20
+
+Follows up v0.1.8's Bad entry (Node 20 deprecation warning), which stays as written.
+
+### Good
+- The publish workflow now uses `checkout@v7`, `setup-python@v7`, `upload-pages-artifact@v5` and `deploy-pages@v5`, which run on Node 24. James Gilbert asked for this change to the workflow.
+- `upload-pages-artifact` v4 and later leave out dotfiles. `include-hidden-files: true` keeps `.nojekyll` in the artifact, so the deployed files are the same as before.
+
+### Bad
+- Not yet run in GitHub. The next push runs it, and `verify-live` will show whether the live page still matches.
+
+### Ugly
+- The actions are still pinned to major versions, not exact commits.

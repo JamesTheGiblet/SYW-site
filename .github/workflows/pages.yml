@@ -20,19 +20,19 @@ jobs:
   check-and-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Read the pinned SYW commit
         id: pin
         run: echo "commit=$(python3 -c "import json;print(json.load(open('site.json'))['commit'])")" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: JamesTheGiblet/SYW
           ref: ${{ steps.pin.outputs.commit }}
           path: syw-pinned
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
@@ -43,9 +43,10 @@ jobs:
 
       - run: python build.py --out _site
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true  # keep .nojekyll; v4+ drops dotfiles by default
 
   deploy:
     needs: check-and-build
@@ -55,16 +56,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   verify-live:
     # SYW Stage 4: what's live must be what was checked. Fails the run if not.
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
